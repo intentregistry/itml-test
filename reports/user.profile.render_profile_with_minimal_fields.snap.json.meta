@@ -1,0 +1,8 @@
+{
+  "path": "reports/user.profile.render_profile_with_minimal_fields.snap.json",
+  "hash": "d27f6a8e64e05809a1ff735766921222f071d038c5784610a0d1ce27d2a08483",
+  "created": "2025-10-27T16:55:18.368194+01:00",
+  "updated": "2025-10-27T16:55:18.368194+01:00",
+  "test_name": "render profile with minimal fields",
+  "file": "examples/user.profile.itml"
+}

@@ -1,0 +1,24 @@
+# Test Intent with Failing Case
+
+intent: assertion.test
+
+description: |
+  A test intent to verify assertion validation works correctly.
+
+tests:
+  case "should pass":
+    given:
+      value: "hello"
+    expect:
+      result: "hello"
+
+  case "should fail":
+    given:
+      value: "hello"
+    expect:
+      result: "world"  # This should fail
+
+  case "error expectation":
+    given:
+      value: "invalid"
+    expect error contains "validation"

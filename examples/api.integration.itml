@@ -1,0 +1,56 @@
+# API Integration Workflow
+
+intent: api.integration
+
+description: |
+  Integrates with external API and processes response data.
+
+workflow:
+  - name: "fetch_data"
+    type: "http.get"
+    url: "{{api_url}}/users/{{user_id}}"
+    headers:
+      Authorization: "Bearer {{api_token}}"
+  
+  - name: "process_response"
+    type: "transform"
+    rules:
+      - map: "data.name" to "user_name"
+      - map: "data.email" to "user_email"
+      - map: "data.status" to "user_status"
+
+policy:
+  security:
+    allow: ["network", "http.outbound"]
+  privacy:
+    restrict: ["exec", "fs.write"]
+
+tests:
+  case "successful API call":
+    given:
+      api_url: "https://api.example.com"
+      user_id: "123"
+      api_token: "secret-token"
+    expect:
+      user_name: "John Doe"
+      user_email: "john@example.com"
+      user_status: "active"
+
+  case "API timeout":
+    given:
+      api_url: "https://slow-api.example.com"
+      user_id: "123"
+      api_token: "secret-token"
+    expect error contains "timeout"
+
+  case "invalid API token":
+    given:
+      api_url: "https://api.example.com"
+      user_id: "123"
+      api_token: "invalid-token"
+    expect error contains "unauthorized"
+
+  case "missing required fields":
+    given:
+      api_url: "https://api.example.com"
+    expect error contains "user_id"

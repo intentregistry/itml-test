@@ -1,0 +1,54 @@
+# User Profile Component
+
+component: user.profile
+
+description: |
+  Renders a user profile component with avatar, name, and contact info.
+
+template: |
+  <div class="user-profile">
+    <img src="{{avatar}}" alt="{{name}}" class="avatar">
+    <h2>{{name}}</h2>
+    <p class="email">{{email}}</p>
+    <p class="phone">{{phone}}</p>
+  </div>
+
+policy:
+  security:
+    allow: ["fs.read", "network"]
+  privacy:
+    restrict: ["exec"]
+
+tests:
+  case "render profile with all fields":
+    given:
+      name: "John Doe"
+      email: "john@example.com"
+      phone: "+1-555-0123"
+      avatar: "https://example.com/avatar.jpg"
+    expect:
+      html: |
+        <div class="user-profile">
+          <img src="https://example.com/avatar.jpg" alt="John Doe" class="avatar">
+          <h2>John Doe</h2>
+          <p class="email">john@example.com</p>
+          <p class="phone">+1-555-0123</p>
+        </div>
+
+  case "render profile with minimal fields":
+    given:
+      name: "Jane Smith"
+      email: "jane@example.com"
+    expect:
+      html: |
+        <div class="user-profile">
+          <img src="" alt="Jane Smith" class="avatar">
+          <h2>Jane Smith</h2>
+          <p class="email">jane@example.com</p>
+          <p class="phone"></p>
+        </div>
+
+  case "missing required name":
+    given:
+      email: "test@example.com"
+    expect error contains "name"

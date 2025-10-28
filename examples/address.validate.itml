@@ -1,0 +1,52 @@
+# Address Validation Intent
+
+intent: address.validate
+
+description: |
+  Validates address information and returns validation results.
+
+rules:
+  - street: required, minLength(1)
+  - city: required, minLength(1)  
+  - postalCode: required, pattern(^\d{5}(-\d{4})?$)
+  - country: required, enum(US, CA, GB, DE, FR, ES)
+
+policy:
+  security:
+    allow: ["fs.read"]
+  privacy:
+    restrict: ["network"]
+
+tests:
+  case "valid US address":
+    given:
+      street: "123 Main St"
+      city: "New York"
+      postalCode: "10001"
+      country: "US"
+    expect:
+      valid: true
+      errors: []
+
+  case "invalid postal code":
+    given:
+      street: "123 Main St"
+      city: "New York"
+      postalCode: "ABC"
+      country: "US"
+    expect error contains "postalCode"
+
+  case "missing required field":
+    given:
+      city: "New York"
+      postalCode: "10001"
+      country: "US"
+    expect error contains "street"
+
+  case "invalid country code":
+    given:
+      street: "123 Main St"
+      city: "New York"
+      postalCode: "10001"
+      country: "XX"
+    expect error contains "country"

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="itml" tests="4" failures="0" skipped="0" time="0.002" timestamp="2025-10-27T16:26:07+01:00">
+  <properties>
+    <property name="engine" value=""/>
+    <property name="policy_mode" value=""/>
+  </properties>
+  <testcase classname="examples/address.validate.itml" name="valid US address" time="0.000">
+    <system-out><![CDATA[Engine: native, Policy: strict, Events: 2]]></system-out>
+  </testcase>
+  <testcase classname="examples/address.validate.itml" name="invalid country code" time="0.001">
+    <system-out><![CDATA[Engine: native, Policy: strict, Events: 2]]></system-out>
+  </testcase>
+  <testcase classname="examples/address.validate.itml" name="invalid postal code" time="0.000">
+    <system-out><![CDATA[Engine: native, Policy: strict, Events: 2]]></system-out>
+  </testcase>
+  <testcase classname="examples/address.validate.itml" name="missing required field" time="0.000">
+    <system-out><![CDATA[Engine: native, Policy: strict, Events: 2]]></system-out>
+  </testcase>
+</testsuite>

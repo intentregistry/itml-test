@@ -1,0 +1,19 @@
+# Simple Test Intent
+
+intent: simple.test
+
+description: |
+  A simple test intent for basic functionality verification.
+
+tests:
+  case "basic test":
+    given:
+      value: "hello"
+    expect:
+      result: "hello"
+
+  case "another test":
+    given:
+      value: "world"
+    expect:
+      result: "world"

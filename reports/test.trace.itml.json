@@ -1,0 +1,66 @@
+{
+  "file": "test.itml",
+  "cases": [
+    {
+      "name": "another test",
+      "status": "passed",
+      "duration_ms": 0,
+      "engine": "native",
+      "policy": "strict",
+      "events": [
+        {
+          "t": 1761578792355,
+          "op": "validate",
+          "data": {
+            "ok": true
+          }
+        },
+        {
+          "t": 1761578792355,
+          "op": "workflow.step",
+          "data": {
+            "name": "process_input"
+          }
+        }
+      ],
+      "metadata": {
+        "file": "test.itml",
+        "line": 15
+      }
+    },
+    {
+      "name": "basic test",
+      "status": "passed",
+      "duration_ms": 0,
+      "engine": "native",
+      "policy": "strict",
+      "events": [
+        {
+          "t": 1761578792355,
+          "op": "validate",
+          "data": {
+            "ok": true
+          }
+        },
+        {
+          "t": 1761578792355,
+          "op": "workflow.step",
+          "data": {
+            "name": "process_input"
+          }
+        }
+      ],
+      "metadata": {
+        "file": "test.itml",
+        "line": 9
+      }
+    }
+  ],
+  "generated": "2025-10-27T16:26:32.356124+01:00",
+  "engine": "",
+  "policy": "",
+  "metadata": {
+    "format": "itml-trace",
+    "version": "1.0"
+  }
+}

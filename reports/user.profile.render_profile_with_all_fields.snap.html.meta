@@ -1,0 +1,8 @@
+{
+  "path": "reports/user.profile.render_profile_with_all_fields.snap.html",
+  "hash": "cbe5cfdf7c2118a9c3d78ef1d684f3afa089201352886449a06a6511cfef74a7",
+  "created": "2025-10-27T16:54:45.146513+01:00",
+  "updated": "2025-10-27T16:54:45.146513+01:00",
+  "test_name": "render profile with all fields",
+  "file": "examples/user.profile.itml"
+}
